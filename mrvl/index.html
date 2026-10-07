@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Priced for Most of the Plan</title>
+<meta name="description" content="Case study 02: at its 2026 Investor Day Marvell set a target of growing revenue from $8.2B to $70–90B in five years. Four stress tests of the plan, what the share price already assumes, three scenarios, and an Investor Day checklist.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Priced for Most of the Plan: a Marvell (MRVL) case study">
+<meta property="og:description" content="Marvell targets revenue of $70–90B in five years, up from $8.2B. I stress-tested the plan and asked what the $287 share price already assumes.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Priced for Most of the Plan: a Marvell (MRVL) case study">
+<meta name="twitter:description" content="Marvell targets revenue of $70–90B in five years, up from $8.2B. What the plan needs, and what the price already assumes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same reading column and tokens as case study 01; the accent carries the story, red marks the stress points. */
+:root{
+  --paper:#F2F4F6; --panel:#FFFFFF; --ink:#15202A; --muted:#5A6774; --rule:#D3D9DF;
+  --accent:#2447C9; --loss:#C3352C; --keep:#127A66; --band:#E6EAF2;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0D1319; --panel:#141C24; --ink:#E6EBF0; --muted:#95A2AF; --rule:#26313C;
+  --accent:#8AA4FF; --loss:#FF6F63; --keep:#43CCAA; --band:#1A2430; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0D1319; --panel:#141C24; --ink:#E6EBF0; --muted:#95A2AF; --rule:#26313C;
+  --accent:#8AA4FF; --loss:#FF6F63; --keep:#43CCAA; --band:#1A2430; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body);padding-inline:20px;padding-block:0 64px}
+.wrap{max-width:880px;margin:0 auto}
+.col{max-width:680px}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:18px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:22px;border-bottom:1px solid var(--rule);font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mast b{color:var(--ink);font-weight:500}
+.mast a.home{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.mast a.home:hover{border-color:var(--ink)}
+
+.hero{padding-block:56px 40px;display:flex;flex-direction:column;gap:22px}
+.kicker{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font:900 clamp(56px,11vw,112px)/.9 var(--display);text-transform:uppercase;letter-spacing:.005em}
+.hero h1 span{color:var(--accent)}
+.lede{font-size:clamp(18px,2.3vw,21px);line-height:1.55;max-width:640px}
+.ticker{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:10px}
+.tick{background:var(--panel);padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tick .v{font:800 40px/1 var(--display);font-variant-numeric:tabular-nums}
+.tick .v.acc{color:var(--accent)}
+.tick .l{font:400 13px/1.4 var(--body);color:var(--muted)}
+.disclose{border-left:3px solid var(--accent);padding:4px 0 4px 14px;font-size:15px;max-width:680px}
+
+section{padding-block:48px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:22px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h2{font:800 clamp(34px,5.5vw,48px)/1 var(--display);text-transform:uppercase}
+h3{font:600 19px/1.3 var(--body)}
+.note{font-size:14px;color:var(--muted);line-height:1.5}
+
+.fig{background:var(--panel);border:1px solid var(--rule);padding:20px 18px 14px;display:flex;flex-direction:column;gap:12px}
+.fig-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.fig-h strong{font:600 15px/1.3 var(--body)}
+.fig-h span{font:400 12px/1.3 var(--mono);color:var(--muted)}
+.scroll{overflow-x:auto}
+svg text{font-family:var(--mono)}
+#price,#scen{min-width:600px;display:block}
+.ax{fill:var(--muted);font-size:11px}
+.grid{stroke:var(--rule);stroke-width:1}
+.ann{fill:var(--ink);font-size:12px;font-weight:500}
+.ann.l{fill:var(--loss)}
+.ann.a{fill:var(--accent)}
+
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:112px 1fr;gap:18px;padding-block:14px;border-bottom:1px dashed var(--rule)}
+.tl li:last-child{border-bottom:0}
+.tl time{font:500 13px/1.6 var(--mono);color:var(--muted)}
+.tl .d{min-width:0}
+.tl .d b{font-weight:600}
+.hit{font:500 13px var(--mono);white-space:nowrap}
+.hit.up{color:var(--keep)}.hit.dn{color:var(--loss)}
+
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar-row{display:grid;grid-template-columns:minmax(0,230px) 1fr;gap:14px;align-items:center}
+.bar-row .name{font-size:14px;line-height:1.3}
+.bar-row .name small{display:block;color:var(--muted);font:400 12px/1.35 var(--mono)}
+.track{position:relative;height:26px;display:flex;align-items:center;gap:8px}
+.lane{flex:1;height:100%;min-width:0;background:var(--band)}
+.fill{height:100%;background:var(--accent);min-width:3px;border-radius:0 4px 4px 0}
+.fill.flag{background:var(--loss)}
+.fill.mute{background:var(--muted)}
+.amt{width:72px;text-align:right;font:500 14px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.tbl th{text-align:left;font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--ink)}
+.tbl td{padding:12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl td.num{font:500 14px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl.check td:first-child{font:500 13px var(--mono);color:var(--accent);width:40px}
+.flag{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border:1px solid currentColor;white-space:nowrap}
+.flag.red{color:var(--loss)}
+.flag.ok{color:var(--keep)}
+.flag.base{color:var(--accent)}
+
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.cols{display:flex;align-items:flex-end;gap:22px;height:180px;padding-top:10px;border-bottom:1px solid var(--rule)}
+.col-b{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;height:100%;justify-content:flex-end}
+.col-b .blk{width:100%;max-width:80px;background:var(--accent);border-radius:4px 4px 0 0}
+.col-b .blk.flag{background:var(--loss)}
+.col-b .pct{font:800 26px/1 var(--display)}
+.cols-l{display:flex;gap:22px}
+.cols-l span{flex:1;text-align:center;font:400 12px/1.3 var(--mono);color:var(--muted)}
+
+.pe{position:relative;height:74px;margin-inline:8px}
+.pe .line{position:absolute;left:0;right:0;top:36px;height:2px;background:var(--rule)}
+.pe .dot{position:absolute;top:29px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);border:3px solid var(--panel)}
+.pe .lab{position:absolute;transform:translateX(-50%);font:500 12px/1.25 var(--mono);text-align:center;white-space:nowrap}
+.pe .lab.up{top:0}.pe .lab.dn{top:52px;color:var(--muted)}
+
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.scen > div{background:var(--panel);border:1px solid var(--rule);padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.scen .flag{align-self:flex-start}
+.scen .range{font:800 38px/1 var(--display);font-variant-numeric:tabular-nums}
+.range.loss{color:var(--loss)}.range.acc{color:var(--accent)}.range.keep{color:var(--keep)}
+.scen .meta{font:400 13px/1.4 var(--mono);color:var(--muted)}
+.scen ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5}
+.verdict{border:1px solid var(--ink);padding:18px 20px;max-width:760px;display:flex;flex-direction:column;gap:10px}
+.verdict p{font-size:16px}
+.promise{color:var(--muted);font-size:15px!important}
+
+.lessons{list-style:none;margin:0;padding:0;counter-reset:l;display:flex;flex-direction:column}
+.lessons li{counter-increment:l;display:grid;grid-template-columns:64px 1fr;gap:18px;padding-block:22px;border-bottom:1px solid var(--rule)}
+.lessons li:last-child{border-bottom:0}
+.lessons li::before{content:counter(l,decimal-leading-zero);font:900 44px/1 var(--display);color:var(--accent)}
+.lessons .b{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lessons .ex{font-size:15px;color:var(--muted);border-left:2px solid var(--accent);padding-left:12px}
+
+.pull{font:800 clamp(28px,4.6vw,40px)/1.08 var(--display);text-transform:uppercase;max-width:760px}
+.pull span{color:var(--accent)}
+
+.sources{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px;padding:0;margin:0;list-style:none}
+.sources li{min-width:0;overflow-wrap:anywhere}
+footer{padding-block:28px 0;border-top:1px solid var(--rule);font:400 12px/1.6 var(--mono);color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .tl li{grid-template-columns:1fr;gap:4px}
+  .bar-row{grid-template-columns:1fr;gap:6px}
+  .lessons li{grid-template-columns:1fr;gap:6px}
+  .lessons li::before{font-size:34px}
+  .cols,.cols-l{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="mast"><span><a class="home" href="../">Case studies</a> · <b>No. 02</b></span><span>7 Oct 2026 · NASDAQ: MRVL</span></div>
+
+  <header class="hero">
+    <div class="kicker">Reading an Investor Day like a skeptic</div>
+    <h1>Priced for<br><span>most</span> of the plan</h1>
+    <p class="lede">On 6 October Marvell set a target of growing revenue from $8.2 billion to $70–90 billion in five years. The stock rose 5.8%. I own it, so I tried to break the plan instead of cheering it: four stress tests, what the share price already assumes, three scenarios with odds, and the checklist I'll use for the next Investor Day.</p>
+    <div class="ticker">
+      <div class="tick"><span class="v">$8.2B</span><span class="l">Revenue, FY26 (year to Jan 2026)</span></div>
+      <div class="tick"><span class="v acc">$70–90B</span><span class="l">Revenue target, FY31</span></div>
+      <div class="tick"><span class="v">$287</span><span class="l">Close, 6 Oct 2026 (+5.8% on the day)</span></div>
+      <div class="tick"><span class="v">9.6x</span><span class="l">Price ÷ $30, the FY31 EPS Marvell's model implies ("&gt;$30")</span></div>
+    </div>
+    <p class="disclose"><b>Disclosure.</b> I own MRVL. It is about 9% of my portfolio, and I'm up about 26% on it. That is exactly why this page tries to argue against the plan, not for it.</p>
+  </header>
+
+  <section>
+    <div class="eyebrow">The setup</div>
+    <h2>A year of whiplash</h2>
+    <div class="fig">
+      <div class="fig-h"><strong>MRVL daily close, USD</strong><span>8 Oct 2025 – 6 Oct 2026</span></div>
+      <div class="scroll"><svg id="price" viewBox="0 0 760 340" width="100%" role="img" aria-label="Marvell's share price rose from about 92 dollars in October 2025 to 287 dollars on October 6, 2026, after bottoming near 74 dollars in February and peaking at a 316 dollar close in June."></svg></div>
+      <p class="note">Source: Interactive Brokers daily bars. Up 210% over the period, yet the 6 Oct close is still 9% below the June peak close ($316.43; intraday high $329.88).</p>
+    </div>
+    <ol class="tl">
+      <li><time>29 Jul 2026</time><div class="d"><b>Google agreement signed.</b> Marvell will develop custom chips that attach to Google's TPU systems: AI inference accelerators, storage controllers, network interface controllers, memory interface controllers and near-memory compute. A warrant for Google on up to 58,970,907 shares was issued on 18 Aug. More on it below.</div></li>
+      <li><time>27–28 Aug 2026</time><div class="d"><b>Q2 FY27: a beat, then a drop.</b> Revenue $2.74B (+37%), non-GAAP EPS $0.94, FY28 revenue outlook raised from $16.5B to $18B. But the CEO said meaningful Google revenue starts only in FY29. <span class="hit dn">−10.3% on 28 Aug</span></div></li>
+      <li><time>6 Oct 2026</time><div class="d"><b>Investor Day.</b> FY28 outlook raised again, to $20B. FY31 target $70–90B. The stock fell about 3% early in the event, then closed up. <span class="hit up">+5.8%</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="eyebrow">The promise</div>
+    <h2>What Marvell put on the slides</h2>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Target</th><th>Number</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>FY28 revenue</td><td class="num">$20B</td><td>+67% on FY27's expected $12B. Was $18B in August.</td></tr>
+          <tr><td>FY28 data center</td><td class="num">~$18B</td><td>The FY29 data-center target, pulled in a year early.</td></tr>
+          <tr><td>FY29 custom silicon</td><td class="num">$12B+</td><td>Up from a $10B target. The deck says more than 3x FY28.</td></tr>
+          <tr><td>FY31 revenue</td><td class="num">$70–90B</td><td>55–60% a year for five years.</td></tr>
+          <tr><td>FY31 model</td><td class="num">44–46%</td><td>Non-GAAP operating margin; gross margin 56–59%, tax 15%.</td></tr>
+          <tr><td>FY31 EPS</td><td class="num">&gt;$30</td><td>Non-GAAP, "implied" by the model above.</td></tr>
+          <tr><td>Market size</td><td class="num">~$400B</td><td>Marvell's addressable market in 2030, ~45% a year.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="fig">
+      <div class="fig-h"><strong>FY28 revenue outlook, as it changed</strong><span>USD billions · FY28 = year to Jan 2028</span></div>
+      <div class="bars" id="raise"></div>
+      <p class="note">The $16.5B and $18B figures come from coverage of the 27–28 Aug results. "Analyst average" is the Alpha Vantage consensus of 37 analysts on 7 Oct; it has not caught up with the new target yet.</p>
+    </div>
+    <p class="col"><b>Their record helps them.</b> In FY21 Marvell set a 15–20% revenue growth target and delivered 23% a year. A 2024 data-center target of $15B for FY29 was raised to about $18B, and has now been pulled forward to FY28. This is a management team that has beaten its own long-term numbers. That earns the plan some credit. It does not earn it full credit.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Stress test 1</div>
+    <h2>Check each target against its own market</h2>
+    <div class="col stack">
+      <p>The deck gives a 2030 market size and a five-year growth rate for each business. Put the FY31 revenue next to the market it sells into, and you get the market share the plan quietly requires.</p>
+    </div>
+    <div class="fig">
+      <div class="fig-h"><strong>Market share the FY31 midpoint implies</strong><span>FY31 revenue ÷ the deck's 2030 market size · my calculation</span></div>
+      <div class="bars" id="share"></div>
+      <p class="note">FY31 revenue by business from the deck's midpoint ($37.5B interconnect, $30B custom, $10B switching and storage, $2.5B comms). Market sizes from the deck: ~$65B, ~$235B, ~$85B, ~$15B. Working back from the deck's growth rates gives FY26 revenue of about $8.4B, close to the reported $8.2B, so the split holds together.</p>
+    </div>
+    <p class="col"><b>The flag is interconnect.</b> Marvell says it has been first to market at every generation of the chips inside optical links (DSPs, drivers, amplifiers). The plan needs it to take almost six of every ten dollars spent in that whole market in 2030, including newer near-package and co-packaged optics for scale-up that the deck mostly dates to 2027, against rivals such as Broadcom and Credo. Custom chips at ~13% of their market is the more believable leg.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Stress test 2</div>
+    <h2>Find the year the curve bends</h2>
+    <div class="split">
+      <div class="col stack">
+        <p><b>FY28 is an optics year.</b> If custom silicon is under $4B in FY28 (the deck puts FY29's $12B+ at more than 3x FY28) and comms is ~$2B, then about $14B has to come from interconnect plus switching. That is roughly three times my ~$4.6B estimate for FY26, in two years. Raymond James notes that the ~$2B Marvell added to its FY28 outlook comes from scale-out optics, scale-up optics and switching.</p>
+      </div>
+      <div class="col stack">
+        <p><b>FY29 is a custom year.</b> Custom silicon has to more than triple in a single year. Google's program is part of that ramp, and the CEO said meaningful revenue from it starts in FY29. A large part of the five-year plan rests on that ramp landing on time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Stress test 3</div>
+    <h2>What "non-GAAP" leaves out</h2>
+    <div class="split">
+      <div class="fig">
+        <div class="fig-h"><strong>Stock-based pay, % of revenue</strong><span>From the deck's appendix</span></div>
+        <div class="cols">
+          <div class="col-b"><span class="pct">7.7%</span><div class="blk" style="height:39%"></div></div>
+          <div class="col-b"><span class="pct">8.6%</span><div class="blk" style="height:43%"></div></div>
+          <div class="col-b"><span class="pct" style="color:var(--loss)">11.9%</span><div class="blk flag" style="height:60%"></div></div>
+        </div>
+        <div class="cols-l"><span>Q2 FY26<br>$154M</span><span>Q1 FY27<br>$208M</span><span>Q2 FY27<br>$326M</span></div>
+        <p class="note">Bar heights scale 0–20%. Diluted share count rose from 870M to 921M over the same year. Non-GAAP EPS excludes all of this: Q2 FY27 was $0.94 non-GAAP and $0.33 GAAP.</p>
+      </div>
+      <div class="col stack">
+        <h3>The Google warrant</h3>
+        <p>Google holds a warrant on up to 58,970,907 Marvell shares at $206.58, expiring in August 2033. About 1.4M shares vest in quarterly steps over the first year. The rest vest in 240 equal slices, one for every $500M of custom products that Google and its affiliates buy from Q3 FY27 through FY33. The 8-K describes these purchases as discretionary and states no minimum purchase commitment. Buying all $120B would vest everything.</p>
+        <p>The dilution is small: about 1–1.5% by FY31 if Google's purchases add up to around $40B (my estimate). The economics are the point: at a $400 share price a fully vested warrant would be worth about $11B, roughly 9.5% of the $120B. In effect, a volume rebate paid in stock.</p>
+        <p class="note">What neither the deck nor the 8-K says: whether the warrant is booked against revenue, and whether the FY31 "&gt;$30" includes it. If stock pay settles near 5% of revenue, it is worth about $3.40 a share of that $30 (my estimate).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Stress test 4</div>
+    <h2>What the price already assumes</h2>
+    <div class="col stack">
+      <p>Instead of asking what Marvell is worth if the plan works, turn it around: what does the plan have to deliver for today's buyer to earn a decent return? I used 12% a year to early 2030, then valued the stock on FY31 earnings.</p>
+    </div>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Multiple in early 2030</th><th>FY31 EPS needed</th><th>Revenue that implies</th><th>vs the $70–90B target</th></tr></thead>
+        <tbody>
+          <tr><td>25x</td><td class="num">~$17</td><td class="num">~$45B</td><td>About two-thirds of the low end</td></tr>
+          <tr><td>20x</td><td class="num">~$21</td><td class="num">~$56B</td><td>About 80% of the low end</td></tr>
+          <tr><td>15x</td><td class="num">~$28</td><td class="num">~$75B</td><td>Just above the low end</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note col">$287.01 grown at 12% a year for 3.3 years is about $417. Revenue converted at a 44% operating margin, 15% tax and about 1.0B shares. My estimates, not company figures.</p>
+    <div class="fig">
+      <div class="fig-h"><strong>What investors pay for a dollar of next-year earnings</strong><span>Close on 6 Oct ÷ analyst average EPS</span></div>
+      <div class="pe">
+        <div class="line"></div>
+        <div class="lab up" style="left:32%">19.4x</div><div class="dot" style="left:32%;background:var(--muted)"></div><div class="lab dn" style="left:32%">Broadcom FY27</div>
+        <div class="lab up" style="left:71%;color:var(--accent)">42.5x</div><div class="dot" style="left:71%;background:var(--accent)"></div><div class="lab dn" style="left:71%">Marvell FY28</div>
+      </div>
+      <p class="note">Scale runs 0x to 60x. Broadcom: $375.81 ÷ $19.39 (year to Oct 2027). Marvell: $287.01 ÷ $6.76 (year to Jan 2028). On Marvell's own $20B FY28 outlook my EPS estimate is $6.90–7.70, which brings the multiple down to roughly 37–41x. Analyst averages from Alpha Vantage, 7 Oct.</p>
+    </div>
+    <p class="col"><b>Reading.</b> At a 20x exit, the price already assumes Marvell gets most of the way to its plan. You are paying for the plan mostly working, and you get paid extra only if it fully works. That is a fair bet, not a cheap one.</p>
+  </section>
+
+  <section id="next">
+    <div class="eyebrow">What happens next</div>
+    <h2>Three futures for Marvell</h2>
+    <div class="fig">
+      <div class="fig-h"><strong>Value today, by scenario</strong><span>USD per share · FY31 EPS × multiple in early 2030, discounted at 12% a year</span></div>
+      <div class="scroll"><svg id="scen" viewBox="0 0 760 190" width="100%" role="img" aria-label="Value today: worst case about 186 dollars, base case about 316 dollars, best case about 454 dollars. October 6 close 287 dollars. Probability-weighted value about 318 dollars."></svg></div>
+    </div>
+    <div class="scen">
+      <div>
+        <span class="flag red">Worst · 25%</span>
+        <div class="range loss">~$186</div>
+        <div class="meta">$15 FY31 EPS × 18x · ~$270 in early 2030</div>
+        <ul>
+          <li>AI data-center spending pauses in 2027–28, as hyperscalers digest what they built.</li>
+          <li>Optics share slips as rivals and in-house designs catch up; FY31 revenue lands near $40–45B.</li>
+          <li>The Google ramp arrives late or smaller.</li>
+        </ul>
+      </div>
+      <div>
+        <span class="flag base">Base · 50%</span>
+        <div class="range acc">~$316</div>
+        <div class="meta">$23 FY31 EPS × 20x · ~$460 in early 2030</div>
+        <ul>
+          <li>FY28 lands at $19–20B, roughly as guided.</li>
+          <li>The custom step-up happens but stretches out; FY31 revenue reaches $60–65B.</li>
+          <li>Margins come in near the low end of the model.</li>
+        </ul>
+      </div>
+      <div>
+        <span class="flag ok">Best · 25%</span>
+        <div class="range keep">~$454</div>
+        <div class="meta">$30 FY31 EPS × 22x · ~$660 in early 2030</div>
+        <ul>
+          <li>The plan is met: about $80B of revenue and "&gt;$30" of EPS.</li>
+          <li>Scale-up optics becomes the multi-billion business the deck describes.</li>
+          <li>Management beats its targets again, as it did after FY21.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col stack"><h3>What will tell us which path Marvell is on</h3></div>
+    <ol class="tl">
+      <li><time>Next report</time><div class="d"><b>Q3 FY27 results</b> (date not announced yet; last year's Q3 call was on 2 Dec). Revenue against the $3.15B ±5% guide, gross margin against 57.5–58.5%, stock pay, and how the Google warrant is accounted for.</div></li>
+      <li><time>Oct–Nov 2026</time><div class="d"><b>Hyperscaler capex guidance.</b> The deck cites industry estimates of $1.2T of data-center capex in 2026 and $3.1T by 2030. A pause here is the worst case.</div></li>
+      <li><time>2027</time><div class="d"><b>Scale-up optics design wins.</b> The 58% interconnect share depends on near-package and co-packaged optics landing on time.</div></li>
+      <li><time>FY29 (2028)</time><div class="d"><b>The Google ramp.</b> A major swing factor in the five-year plan, and Google's purchases are discretionary.</div></li>
+    </ol>
+
+    <div class="verdict">
+      <p><b>My read.</b> Weighting the cases 25 / 50 / 25 gives about $318, around 11% above the $287 close. The analyst average target on TipRanks after the event, $313.84, lands in almost the same place. Investor Day made the story stronger. It did not make the stock cheap.</p>
+      <p><b>What I'm doing.</b> Holding. Not adding at this price; I'd add only on a pullback to around $240–250. My own trim rule: if it closes above about $345, I sell 20–25% of the position.</p>
+      <p class="promise"><b>Scorecard.</b> After the Q3 FY27 report I'll come back and score the near-term checks above. The scenarios get scored against FY28 results (early 2028) and FY31. The original text stays as written; the commit history is public.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Takeaways</div>
+    <h2>Six lessons I keep</h2>
+    <ol class="lessons">
+      <li><div class="b"><h3>Check every target against its own market.</h3><p>Divide the revenue target by the market size the company itself gives. A share above about a third deserves a reason.</p><p class="ex">Interconnect needs ~58% of its 2030 market. Custom needs ~13%.</p></div></li>
+      <li><div class="b"><h3>Find the year the curve bends.</h3><p>Five-year plans are rarely smooth. Find the year carrying the biggest step-up and ask what has to happen in it.</p><p class="ex">Custom more than triples in FY29, the year the CEO says meaningful Google revenue starts.</p></div></li>
+      <li><div class="b"><h3>Price in what non-GAAP leaves out.</h3><p>Stock-based pay and customer incentives are real costs even when the headline numbers leave them out.</p><p class="ex">Stock pay reached 11.9% of revenue, and at a $400 share price Google's fully vested warrant would be worth about 9.5% of the purchases it vests on.</p></div></li>
+      <li><div class="b"><h3>Turn the valuation around.</h3><p>Ask what the price needs, not what the plan could be worth. The gap between the two is your margin of safety.</p><p class="ex">At 20x in 2030, $287 needs ~$56B of FY31 revenue against a $70–90B target.</p></div></li>
+      <li><div class="b"><h3>A great event is not a great entry.</h3><p>A stronger story and a higher price can cancel out. Holding and adding are different decisions.</p><p class="ex">The thesis improved, the stock rose with it, and the value I get from my scenarios is only ~11% above the price.</p></div></li>
+      <li><div class="b"><h3>Give the record credit, but not full credit.</h3><p>A management team that has beaten its targets earns a hearing, not a free pass on the next, much bigger one.</p><p class="ex">Marvell beat its FY21 target of 15–20% a year with 23%. The new plan asks for 55–60% a year.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="eyebrow">The check</div>
+    <h2>Investor Day checklist</h2>
+    <p class="col">Run it on any five-year plan before letting it change a position.</p>
+    <div class="scroll">
+      <table class="tbl check">
+        <thead><tr><th>#</th><th>Question</th><th>Marvell, 6 Oct 2026</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td>Is every business's implied share of its own market under about a third?</td><td><span class="flag red">No, interconnect ~58%</span></td></tr>
+          <tr><td>02</td><td>Is the biggest step-up backed by a signed contract with committed volumes?</td><td><span class="flag">Signed, but purchases discretionary</span></td></tr>
+          <tr><td>03</td><td>Is stock-based pay under ~8% of revenue?</td><td><span class="flag red">No, 11.9%</span></td></tr>
+          <tr><td>04</td><td>Are customer incentives (warrants, rebates) and their accounting disclosed in the plan?</td><td><span class="flag red">Warrant yes, accounting no</span></td></tr>
+          <tr><td>05</td><td>Does the price need less than the low end of the plan?</td><td><span class="flag ok">Yes, ~80% of it at 20x</span></td></tr>
+          <tr><td>06</td><td>Has management met its previous long-term targets?</td><td><span class="flag ok">Yes</span></td></tr>
+          <tr><td>07</td><td>Did you write your add and trim prices before the event?</td><td><span class="flag">Investor check</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Row 07 is about you, not the company. Three red, two green, one partial: a real plan with stretched pieces, at a price that already assumes most of it.</p>
+  </section>
+
+  <section>
+    <p class="pull">The story got better. <span>The price got there first.</span></p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Sources</div>
+    <ul class="sources">
+      <li><a href="https://d1io3yog0oux5.cloudfront.net/_150b852dda059845723bdeeb90b063b6/marvell/files/654831/marvell-investor-day-2026-presentaion-deck.pdf">Marvell Investor Day 2026 presentation (Marvell, PDF)</a> · <a href="https://www.marvell.com/company/events/investor-day-2026.html">event page and webcast</a></li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/0001835632/000119312526356217/d412696d8k.htm">Form 8-K: Google agreement and warrant (SEC)</a></li>
+      <li>Price data: Interactive Brokers daily bars, Oct 2025 – Oct 2026. Analyst EPS and revenue averages: Alpha Vantage, 7 Oct 2026.</li>
+      <li><a href="https://www.tipranks.com/news/why-marvell-stock-jumped-5-8-and-why-analysts-raised-their-price-targets">Why Marvell stock jumped 5.8% and why analysts raised their price targets (TipRanks)</a></li>
+      <li><a href="https://www.investing.com/news/stock-market-news/marvell-technology-stock-rallies-following-ambitious-investor-day-targets-4934767">Marvell rallies after ambitious Investor Day targets, incl. Raymond James on the FY28 raise (Investing.com)</a></li>
+      <li><a href="https://parameter.io/marvell-mrvl-shares-drop-6-despite-earnings-beat-on-google-revenue-timeline-concerns/">Marvell drops despite Q2 beat on Google revenue timeline (Parameter)</a></li>
+      <li><a href="https://www.tikr.com/blog/marvells-120-billion-google-deal-is-real-heres-why-the-payoff-waits-until-2029">Why the Google payoff waits until 2029 (TIKR)</a></li>
+    </ul>
+  </section>
+
+  <footer><span>Case study 02 · Written 7 Oct 2026</span><span>For learning, not investment advice. I own MRVL (about 9% of my portfolio).</span></footer>
+</div>
+
+<script>
+(function(){
+  const closes=[92.5,90.68,85.61,89.39,86.22,88.89,88.23,87.95,85.84,84.26,81.05,82.77,84.13,88.71,88.46,90.15,88.57,93.74,90.37,87.59,92.9,93.33,90.92,93.23,89.33,89.33,87.52,86.45,83.45,78.68,81.32,76.68,77.45,83.79,83.43,87.72,89.4,91.1,92.89,100.2,98.19,98.91,92,88.9,92.47,89.43,84.42,84.26,84.07,81.7,84.47,84.09,84.8,87.68,86.49,86.34,85.76,86.76,84.98,89.39,90.23,88.23,84.64,83.45,83.22,82.89,83.05,81.21,80.38,80.46,79.8,82.55,83.1,80.23,81.77,82.93,83.62,81.34,78.92,78.66,75.54,73.73,74.21,80.28,82.35,82.01,81.34,78.23,78.61,79.01,79.09,79.61,79.48,77.79,78.39,80.92,79.29,81.69,80.86,77.51,78.09,75.68,89.57,92.65,93.3,90.44,87.67,87.86,91.58,90.79,87.62,89.53,87.91,90.16,92.36,98.45,97.68,94.88,87.81,99.05,106.71,107.11,109.51,109.38,114.45,119.93,128.49,131.3,133.83,134.6,133.37,139.69,147.84,151.31,157.32,165.56,164.31,158.21,153.23,156.57,165.15,164.95,163.66,168.75,172.15,160.01,170.13,170.84,164.5,177.95,182.58,176.89,168.93,176.27,186.8,190.69,196.33,208.26,198.7,204.83,205,219.43,290.79,301.65,316.43,263.47,288.85,266.88,252.59,280.71,279.7,308.88,278.67,289.54,310.58,307.86,279.04,276.7,281.26,266.77,277.75,297.89,272.05,245.29,249.27,230.7,231.71,243.27,235.81,217.53,222.44,206.26,188.3,188.68,194.94,207.96,210.99,209.32,194.23,189.17,174.47,163.4,183.3,187.56,193.78,218.59,211.02,210.54,218.72,208.56,212.31,217.08,222.18,222.02,234.33,216,237.27,251.01,237.04,229.29,240.38,245.11,241.45,216.62,211.66,210.39,206.48,208.83,223.55,225.41,235.01,226.96,236.1,218.82,221.7,229.71,240.76,244.25,257.38,262.36,260.9,258.95,261.94,251.9,263.27,264.21,268.08,272.29,271.25,287.01];
+  const svg=document.getElementById('price');
+  const W=760,H=340,L=52,R=24,T=20,B=34;
+  const n=closes.length-1;
+  const x=i=>L+(i/n)*(W-L-R);
+  const y0=50,y1=350;
+  const y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
+  const ns='http://www.w3.org/2000/svg';
+  const css={fill:1,stroke:1,'stroke-width':1,'stroke-dasharray':1,'stroke-linejoin':1};
+  const el=(t,a,txt)=>{const e=document.createElementNS(ns,t);let st='';for(const k in a){if(css[k])st+=k+':'+a[k]+';';else e.setAttribute(k,a[k]);}if(st)e.setAttribute('style',st);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e;};
+  [100,200,300].forEach(v=>{
+    el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),class:'grid'});
+    el('text',{x:L-8,y:y(v)+4,'text-anchor':'end',class:'ax'},'$'+v);
+  });
+  [[0,'Oct 2025'],[79,'Feb'],[161,'Jun'],[n,'Oct 2026']].forEach(([i,t])=>{
+    el('text',{x:x(i),y:H-10,'text-anchor':i===n?'end':(i===0?'start':'middle'),class:'ax'},t);
+  });
+  let d='M'+x(0)+','+y(closes[0]);
+  closes.forEach((v,i)=>{if(i)d+=' L'+x(i).toFixed(1)+','+y(v).toFixed(1);});
+  el('path',{d:d+' L'+x(n)+','+(H-B)+' L'+x(0)+','+(H-B)+' Z',fill:'var(--band)',stroke:'none'});
+  el('path',{d:d,fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-linejoin':'round'});
+  const mark=(i,c)=>el('circle',{cx:x(i),cy:y(closes[i]),r:5,fill:c,stroke:'var(--panel)','stroke-width':2});
+  let lo=0,hi=0;closes.forEach((v,i)=>{if(v<closes[lo])lo=i;if(v>closes[hi])hi=i;});
+  mark(lo,'var(--muted)');mark(hi,'var(--ink)');mark(223,'var(--loss)');mark(n,'var(--accent)');
+  el('text',{x:x(lo),y:y(closes[lo])+22,'text-anchor':'middle',class:'ax'},'Feb low $73.73');
+  el('text',{x:x(hi)-10,y:y(closes[hi])-2,'text-anchor':'end',class:'ann'},'Jun peak $316.43');
+  el('text',{x:x(223),y:y(closes[223])+24,'text-anchor':'middle',class:'ann l'},'28 Aug −10.3%');
+  el('text',{x:x(n)-10,y:y(closes[n])-12,'text-anchor':'end',class:'ann a'},'Investor Day $287.01');
+})();
+(function(){
+  const rows=[
+    {n:'Before Q2 results',s:'earlier outlook',v:16.5,c:'mute'},
+    {n:'Late Aug, Q2 results',s:'raised',v:18,c:''},
+    {n:'6 Oct, Investor Day',s:'raised again',v:20,c:''},
+    {n:'Analyst average, 7 Oct',s:'37 analysts',v:18.2,c:'mute'}
+  ];
+  const box=document.getElementById('raise');
+  rows.forEach(r=>{
+    const row=document.createElement('div');row.className='bar-row';
+    row.innerHTML='<div class="name">'+r.n+'<small>'+r.s+'</small></div><div class="track"><div class="lane"><div class="fill '+r.c+'" style="width:'+(r.v/22*100).toFixed(1)+'%"></div></div><span class="amt">$'+r.v+'B</span></div>';
+    box.appendChild(row);
+  });
+})();
+(function(){
+  const rows=[
+    {n:'Interconnect',s:'$37.5B of ~$65B',v:58,c:'flag'},
+    {n:'Comms and other',s:'$2.5B of ~$15B',v:17,c:''},
+    {n:'Custom silicon',s:'$30B of ~$235B',v:13,c:''},
+    {n:'Switching and storage',s:'$10B of ~$85B',v:12,c:''}
+  ];
+  const box=document.getElementById('share');
+  rows.forEach(r=>{
+    const row=document.createElement('div');row.className='bar-row';
+    row.innerHTML='<div class="name">'+r.n+'<small>'+r.s+'</small></div><div class="track"><div class="lane"><div class="fill '+r.c+'" style="width:'+r.v+'%"></div></div><span class="amt">~'+r.v+'%</span></div>';
+    box.appendChild(row);
+  });
+})();
+(function(){
+  const svg=document.getElementById('scen');
+  const ns='http://www.w3.org/2000/svg';
+  const css={fill:1,stroke:1,'stroke-width':1,'stroke-dasharray':1};
+  const el=(t,a,txt)=>{const e=document.createElementNS(ns,t);let st='';for(const k in a){if(css[k])st+=k+':'+a[k]+';';else e.setAttribute(k,a[k]);}if(st)e.setAttribute('style',st);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e;};
+  const x=v=>40+(v/550)*700;
+  el('line',{x1:x(0),x2:x(550),y1:150,y2:150,stroke:'var(--rule)','stroke-width':1});
+  [0,100,200,300,400,500].forEach(v=>{
+    el('line',{x1:x(v),x2:x(v),y1:146,y2:154,stroke:'var(--muted)','stroke-width':1});
+    el('text',{x:x(v),y:172,'text-anchor':'middle',class:'ax'},'$'+v);
+  });
+  [[186,'var(--loss)','Worst ~$186'],[316,'var(--accent)','Base ~$316'],[454,'var(--keep)','Best ~$454']].forEach(([v,c,t])=>{
+    el('circle',{cx:x(v),cy:90,r:9,fill:c,stroke:'var(--panel)','stroke-width':2});
+    el('text',{x:x(v)+(v===316?14:0),y:v===316?94:70,'text-anchor':v===316?'start':'middle',class:'ann'},t);
+  });
+  el('line',{x1:x(287),x2:x(287),y1:28,y2:150,stroke:'var(--ink)','stroke-width':2});
+  el('text',{x:x(287)-6,y:24,'text-anchor':'end',class:'ann'},'6 Oct close $287');
+  el('line',{x1:x(318),x2:x(318),y1:108,y2:150,stroke:'var(--muted)','stroke-width':1.5,'stroke-dasharray':'4 3'});
+  el('text',{x:x(318)+6,y:136,class:'ax'},'Weighted ≈ $318');
+})();
+</script>
+
+</body>
+</html>

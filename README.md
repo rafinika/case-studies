@@ -4,6 +4,7 @@ Dated write-ups of big market moves: what happened, scenarios with odds, and a s
 
 | # | Date | Case study | Scorecard |
 |---|---|---|---|
+| 02 | 7 Oct 2026 | [Priced for Most of the Plan (MRVL)](mrvl/) | Near-term checks after Q3 FY27 results (date not announced); scenarios after FY28 results, early 2028 |
 | 01 | 29 Sep 2026 | [The Rule Was the Moat (FICO)](fico/) | Due after FICO's FY Q4 report, Nov 2026 |
 
 For learning, not investment advice.
